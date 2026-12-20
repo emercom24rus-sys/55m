@@ -1,16 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>М-55 • CANNES 2027 — Закрытая премьера</title>
-<meta name="description" content="Киноакадемия жизни представляет юбилейный блокбастер М-55. 5 января 2027, 16:00 • Ресторан «Канны», г. Канск. Именные приглашения: Михаил, Людмила, Юрий, Дмитрий.">
+<meta name="description" content="Киноакадемия жизни представляет юбилейный блокбастер М-55. 5 января 2027, 16:00 • Ресторан «Канны», г. Канск. Именные приглашения для дорогих гостей.">
 <meta name="theme-color" content="#FAF5E9">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="CANNES 2027 — ЗАКРЫТАЯ ПРЕМЬЕРА • М-55">
 <meta property="og:description" content="5 января 2027, 16:00 • Ресторан «Канны», г. Канск. Black Tie / Cocktail. Главные роли — за вами!">
-<!-- Обложка для мессенджеров: кнопка «Обложка PNG» в приглашении создаёт og-cover.png (1200×630) прямо в браузере. Положите файл рядом с index.html или укажите абсолютный URL. -->
+<!-- Обложка для мессенджеров: кнопка «Обложка PNG» создаёт og-cover.png (1200×630) прямо в браузере. Положите файл рядом с index.html. -->
 <meta property="og:image" content="https://emercom24rus-sys.github.io/55m/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,12 +22,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF5E9'/%3E%3Cpath d='M32 9c2 13 7 18 20 20-13 2-18 7-20 20-2-13-7-18-20-20 13-2 18-7 20-20Z' fill='%23C9A227'/%3E%3C/svg%3E">
 <!--
   ═══════════════ КАК НАСТРОИТЬ ═══════════════
-  1) Именные ссылки для гостей: ?name=mikhail • ?name=lyudmila • ?name=yuri • ?name=dmitry
-     (понимает и кириллицу: ?name=Михаил). Имя также выбирается кнопками в открытке.
-  2) RSVP-номер уже задан: +7 923 318-36-56 (WhatsApp и MAX). Меняется в CONFIG ниже.
-  3) ФОТОГРАФИИ ДЛЯ ФОНА: сцены ниже повторяют приложенные фото (лестница с папарацци,
-     красная дорожка, афиша Канн-65). Чтобы поставить сами фотофайлы, положите их рядом
-     с index.html и пропишите в :root переменные --photo-hero / --photo-bg / --photo-poster.
+  1) Именные ссылки: ?name=<slug из списка GUESTS ниже>, например ?name=bondarenko-elena
+     или ?name=Ковальчук Ирина и Алексей (кириллица тоже понимается). Полный список — в GUESTS.
+  2) RSVP-номер: +7 913 566-59-87 (WhatsApp и MAX). Меняется в CONFIG ниже.
+  3) Ковальчук Ирина и Алексей — одно приглашение на двоих (места 11–12, ответ «мы будем»).
   4) Шрифты — Fontsource CDN (Playfair Display, Montserrat, Marck Script, кириллица).
 -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -37,7 +35,6 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/marck-script@latest/index.css">
 <style>
 :root{
-  /* Фотографии фона: url('stairs.jpg'), url('carpet.jpg'), url('poster.jpg') — положите файлы рядом */
   --photo-hero:none;
   --photo-bg:none;
   --photo-poster:none;
@@ -141,7 +138,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opa
 .sash::before{left:-14px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,38% 50%)}
 .sash::after{right:-14px;clip-path:polygon(0 0,100% 0,62% 50%,100% 100%,0 100%)}
 
-/* гость и именной список */
+/* гость и список приглашённых */
 .guest{margin-top:26px;text-align:center}
 .guest-label{font:700 11px/1.6 var(--sans);letter-spacing:.26em;text-indent:.26em;color:var(--gold-deep);text-transform:uppercase}
 .guest-name{display:inline-flex;align-items:center;gap:9px;margin-top:6px;background:none;border:none;cursor:pointer;font:400 clamp(30px,8.5vw,40px)/1.25 var(--script);color:var(--navy);padding:2px 10px;border-bottom:1px dashed rgba(178,141,42,.6);transition:color .25s}
@@ -150,17 +147,20 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opa
 #guestNameText{display:inline-block}
 #guestNameText.swap{animation:nameSwap .5s var(--ease)}
 @keyframes nameSwap{0%{opacity:0;transform:translateY(9px)}100%{opacity:1;transform:none}}
-.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-.chip{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px 9px;border-radius:10px;border:1px solid var(--gold-line);background:linear-gradient(180deg,#FFFDF4,#F8F0DC);cursor:pointer;font:600 13.5px/1.2 var(--sans);color:var(--navy);transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .25s;-webkit-tap-highlight-color:transparent}
-.chip small{font:700 8px/1 var(--sans);letter-spacing:.18em;color:var(--gold-deep);text-transform:uppercase}
-.chip:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(154,122,22,.55)}
-.chip:active{transform:scale(.96)}
-.chip .chip-star{display:none;position:absolute;top:5px;right:6px;width:9px;height:9px;color:#E6C878}
-.chip[aria-pressed="true"]{background:linear-gradient(160deg,#8E1F33,#5A0F1C);color:#F5E6B8;border-color:rgba(240,223,174,.6);box-shadow:0 10px 22px -10px rgba(110,20,35,.6)}
-.chip[aria-pressed="true"] small{color:#E6C878}
-.chip[aria-pressed="true"] .chip-star{display:block}
+.guest-picker{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:14px;padding:13px 14px;border-radius:12px;border:1px solid var(--gold-line);background:linear-gradient(180deg,#FFFDF4,#F8F0DC);color:var(--navy);font:600 14px/1.3 var(--sans);cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.guest-picker:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(154,122,22,.55)}
+.guest-picker:active{transform:scale(.98)}
+.guest-picker .ic{width:16px;height:16px;color:#8A6A12}
+.guest-picker .ic.down{transform:rotate(90deg);width:13px;height:13px}
+#pickerLabel{flex:1;text-align:center}
 .chips-hint{margin-top:9px;font:500 10.5px/1.6 var(--sans);letter-spacing:.04em;color:var(--muted-2)}
-@media (max-width:379px){.chips{grid-template-columns:repeat(2,1fr)}}
+.guest-list{display:grid;gap:6px;margin-top:12px;max-height:min(46vh,340px);overflow-y:auto;padding-right:4px;overscroll-behavior:contain}
+.g-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:10px;border:1px solid var(--gold-line);background:linear-gradient(180deg,#FFFDF4,#F8F0DC);cursor:pointer;font:600 13.5px/1.3 var(--sans);color:var(--navy);text-align:left;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.g-item:hover{transform:translateY(-1px);box-shadow:0 6px 14px -8px rgba(154,122,22,.5)}
+.g-item small{font:700 8px/1 var(--sans);letter-spacing:.16em;color:var(--gold-deep);text-transform:uppercase;white-space:nowrap}
+.g-item[aria-pressed="true"]{background:linear-gradient(160deg,#8E1F33,#5A0F1C);color:#F5E6B8;border-color:rgba(240,223,174,.6)}
+.g-item[aria-pressed="true"] small{color:#E6C878}
+.g-empty{margin-top:10px;text-align:center;font:500 12px/1.6 var(--sans);color:var(--muted)}
 
 /* таймер */
 .cd{margin-top:28px}
@@ -254,7 +254,8 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opa
 @media (max-width:379px){
   .ticket{grid-template-columns:1fr}
   .ticket-stub{flex-direction:row;border-left:none;border-top:2px dashed rgba(240,223,174,.55);padding:9px 12px}
-  .stub-text{writing-mode:horizontal-tb;letter-spacing:.14em;font-size:8.5px}
+  .stub-text{writing-mode:horizontal-tb;letter-spacing:.1em;font-size:8px}
+  .stub-num{font-size:8px}
   .notch{display:none}
 }
 
@@ -597,13 +598,12 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opa
         <span id="guestNameText">Дорогой гость</span>
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-pencil"/></svg>
       </button>
-      <div class="chips" id="guestChips" role="group" aria-label="Именные приглашения">
-        <button class="chip" type="button" data-guest="mikhail" aria-pressed="false"><svg class="ic chip-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-star"/></svg>Михаил<small>место 01</small></button>
-        <button class="chip" type="button" data-guest="lyudmila" aria-pressed="false"><svg class="ic chip-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-star"/></svg>Людмила<small>место 02</small></button>
-        <button class="chip" type="button" data-guest="yuri" aria-pressed="false"><svg class="ic chip-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-star"/></svg>Юрий<small>место 03</small></button>
-        <button class="chip" type="button" data-guest="dmitry" aria-pressed="false"><svg class="ic chip-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-star"/></svg>Дмитрий<small>место 04</small></button>
-      </div>
-      <p class="chips-hint">Выберите имя из списка — билет, обращение и ответ станут именными.<br>Или нажмите на имя выше, чтобы вписать своё.</p>
+      <button class="guest-picker" id="btnGuestList" type="button" aria-haspopup="dialog">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-ticket"/></svg>
+        <span id="pickerLabel">Выбрать имя из списка</span>
+        <svg class="ic down" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-arrow"/></svg>
+      </button>
+      <p class="chips-hint">20 приглашений • 21 место в первом ряду. Выберите имя — билет и ответ станут именными.<br>Или нажмите на имя выше, чтобы вписать своё.</p>
     </section>
 
     <section class="cd reveal" aria-label="Обратный отсчёт до премьеры">
@@ -623,7 +623,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opa
         <span>Красная дорожка уже расстелена — ждём вас в зале!</span>
       </div>
       <p class="cd-note"><em>5 января 2027 • 16:00</em> • Красноярск (UTC+7)<br><span id="tzLocal"></span></p>
-      <noscript><p class="cd-note">Включите JavaScript, чтобы увидеть таймер, именные билеты и кнопки ответа.</p></noscript>
+      <noscript><p class="cd-note">Включите JavaScript, чтобы увидеть таймер, список гостей и кнопки ответа.</p></noscript>
     </section>
 
     <section class="sec">
@@ -764,7 +764,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opa
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-star"/></svg>
         Подтвердить присутствие
       </button>
-      <p class="action-note">WhatsApp или MAX • ответ уйдёт Марине на +7 923 318-36-56</p>
+      <p class="action-note">WhatsApp или MAX • ответ уйдёт Марине на +7 913 566-59-87</p>
       <button class="btn btn-gold" id="btnCal" type="button">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-cal"/></svg>
         Добавить в календарь
@@ -792,7 +792,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opa
     <footer class="credits reveal">
       <p>Киноакадемия жизни представляет</p>
       <p>Режиссёр и автор сценария — Марина</p>
-      <p>В главных ролях — Михаил, Людмила, Юрий, Дмитрий</p>
+      <p>В главных ролях — 21 дорогой гость</p>
       <p>Саундтрек — смех гостей • <span class="rating">0+</span></p>
     </footer>
     <div class="filmstrip fs-bot" aria-hidden="true"><i></i></div>
@@ -820,10 +820,24 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opa
       </button>
     </div>
     <div class="phone-row">
-      <a class="phone-link" href="tel:+79233183656"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-phone"/></svg>+7 923 318-36-56</a>
+      <a class="phone-link" href="tel:+79135665987"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-phone"/></svg>+7 913 566-59-87</a>
       <button class="icon-btn" id="copyPhone" type="button" aria-label="Скопировать номер Марины"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-copy"/></svg></button>
     </div>
     <p class="msg-note">WhatsApp откроет чат с Мариной сразу. В MAX откроется «Отправить» — выберите её чат или найдите по номеру: Контакты → «+» → «Найти по номеру».</p>
+  </div>
+</div>
+
+<!-- Список гостей -->
+<div class="modal" id="guestModal" hidden role="dialog" aria-modal="true" aria-labelledby="guestTitle">
+  <div class="modal-card">
+    <button class="modal-x" type="button" data-close aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-close"/></svg></button>
+    <p class="modal-eyebrow">Список гостей</p>
+    <h3 class="modal-title" id="guestTitle">Найдите своё имя</h3>
+    <p class="modal-sub">20 приглашений • 21 место в первом ряду</p>
+    <input class="name-input" id="guestSearch" type="text" maxlength="40" placeholder="Начните вводить фамилию…">
+    <div class="guest-list" id="guestList" aria-label="Гости"></div>
+    <p class="g-empty" id="guestEmpty" hidden>Никого не нашли — проверьте написание или впишите имя вручную в открытке.</p>
+    <p class="name-hint">Не нашли себя? Нажмите на имя в открытке и впишите своё.</p>
   </div>
 </div>
 
@@ -857,22 +871,46 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opa
 
   /* ═══════════ НАСТРОЙКИ ═══════════ */
   var CONFIG = {
-    phone: '79233183656',                 // номер Марины: WhatsApp и MAX (+7 923 318-36-56)
+    phone: '79135665987',                 // номер Марины: WhatsApp и MAX (+7 913 566-59-87)
     maxProfileUrl: '',                    // необязательно: личная ссылка MAX (https://max.ru/u/…). Пусто = «Отправить в MAX» с готовым текстом
-    rsvpMessage: 'Марина, я буду на премьере М-55!🎬'
+    rsvpMessage: 'Марина, я буду на премьере М-55!🎬',
+    rsvpMessagePair: 'Марина, мы будем на премьере М-55!🎬'
   };
+  /* Список приглашённых: 20 приглашений, 21 место (Ковальчук — пара, места 11–12) */
   var GUESTS = [
-    { slug: 'mikhail',  name: 'Михаил',  seat: '01', ticket: '0055/01' },
-    { slug: 'lyudmila', name: 'Людмила', seat: '02', ticket: '0055/02' },
-    { slug: 'yuri',     name: 'Юрий',    seat: '03', ticket: '0055/03' },
-    { slug: 'dmitry',   name: 'Дмитрий', seat: '04', ticket: '0055/04' }
+    { slug: 'mikhail',             name: 'Михаил',                    seat: '01',    ticket: '0055/01' },
+    { slug: 'lyudmila-nikitichna', name: 'Людмила Никитична',         seat: '02',    ticket: '0055/02' },
+    { slug: 'mikhail-yurievich',   name: 'Михаил Юрьевич',            seat: '03',    ticket: '0055/03' },
+    { slug: 'bondarenko-elena',    name: 'Бондаренко Елена',          seat: '04',    ticket: '0055/04' },
+    { slug: 'smaryga-andrey',      name: 'Смарыга Андрей',            seat: '05',    ticket: '0055/05' },
+    { slug: 'voytenko-natalya',    name: 'Войтенко Наталья',          seat: '06',    ticket: '0055/06' },
+    { slug: 'voytenko-yuri',       name: 'Войтенко Юрий',             seat: '07',    ticket: '0055/07' },
+    { slug: 'gryazina-anzhela',    name: 'Грязина Анжела',            seat: '08',    ticket: '0055/08' },
+    { slug: 'kalimulina-elena',    name: 'Калимулина Елена',          seat: '09',    ticket: '0055/09' },
+    { slug: 'kalimulin-andrey',    name: 'Калимулин Андрей',          seat: '10',    ticket: '0055/10' },
+    { slug: 'kovalchuk-irina-alexey', name: 'Ковальчук Ирина и Алексей', seat: '11–12', ticket: '0055/11', pair: true },
+    { slug: 'mudretsova-svetlana', name: 'Мудрецова Светлана',        seat: '13',    ticket: '0055/12' },
+    { slug: 'plis-lidia',          name: 'Плис Лидия',                seat: '14',    ticket: '0055/13' },
+    { slug: 'plis-yuri',           name: 'Плис Юрий',                 seat: '15',    ticket: '0055/14' },
+    { slug: 'stalmakova-alla',     name: 'Стальмакова Алла',          seat: '16',    ticket: '0055/15' },
+    { slug: 'stalmakov-vladimir',  name: 'Стальмаков Владимир',       seat: '17',    ticket: '0055/16' },
+    { slug: 'suprun-olga',         name: 'Супрун Ольга',              seat: '18',    ticket: '0055/17' },
+    { slug: 'suprun-vyacheslav',   name: 'Супрун Вячеслав',           seat: '19',    ticket: '0055/18' },
+    { slug: 'trofimova-zoya',      name: 'Трофимова Зоя',             seat: '20',    ticket: '0055/19' },
+    { slug: 'trofimov-dmitry',     name: 'Трофимов Дмитрий',          seat: '21',    ticket: '0055/20' }
   ];
   var ALIASES = {
-    'михаил': 'mikhail', 'mikhail': 'mikhail', 'mihail': 'mikhail',
-    'людмила': 'lyudmila', 'lyudmila': 'lyudmila', 'ludmila': 'lyudmila',
-    'юрий': 'yuri', 'yuri': 'yuri', 'yury': 'yuri', 'yurii': 'yuri', 'jurij': 'yuri',
-    'дмитрий': 'dmitry', 'dmitry': 'dmitry', 'dmitriy': 'dmitry', 'dmitri': 'dmitry', 'dimitry': 'dmitry'
+    'михаил': 'mikhail', 'mihail': 'mikhail',
+    'людмила': 'lyudmila-nikitichna', 'lyudmila': 'lyudmila-nikitichna', 'ludmila': 'lyudmila-nikitichna',
+    'mikhail-yurevich': 'mikhail-yurievich'
   };
+  GUESTS.forEach(function (g) {
+    var k = g.name.toLowerCase();
+    ALIASES[k] = g.slug;
+    ALIASES[g.slug] = g.slug;
+    ALIASES[k.replace(/\s+/g, '-')] = g.slug;
+  });
+  var LEGACY = { 'yuri': 'Юрий', 'yury': 'Юрий', 'юрий': 'Юрий', 'dmitry': 'Дмитрий', 'dmitriy': 'Дмитрий', 'dmitri': 'Дмитрий', 'дмитрий': 'Дмитрий' };
   var PREMIERE_UTC = Date.UTC(2027, 0, 5, 9, 0, 0);   // 5 января 2027, 16:00 Красноярск (UTC+7) = 09:00 UTC
   var EVENT_START = '20270105T090000Z';               // 16:00 КРСК
   var EVENT_END   = '20270105T150000Z';               // 22:00 КРСК
@@ -1233,7 +1271,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opa
     if (!activeModal) return;
     if (ev.key === 'Escape') { closeModal(); return; }
     if (ev.key === 'Tab') {
-      var foc = $$('button, [href], input', activeModal).filter(function (el) { return !el.disabled; });
+      var foc = $$('button, [href], input', activeModal).filter(function (el) { return !el.disabled && !el.hidden; });
       if (!foc.length) return;
       var first = foc[0], last = foc[foc.length - 1];
       if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
@@ -1242,42 +1280,75 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opa
   });
 
   /* ═══════════ ИМЯ ГОСТЯ И СПИСОК ═══════════ */
-  var guest = { name: DEFAULT_GUEST, slug: null, seat: '55', ticket: '0055', custom: false };
+  var guest = { name: DEFAULT_GUEST, slug: null, seat: '55', ticket: '0055', custom: false, pair: false };
   function cleanName(v) {
     return String(v || '').replace(/[<>{}[\]]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
   }
-  function resolveGuest(raw) {
-    var key = String(raw || '').toLowerCase().trim();
-    var slug = ALIASES[key];
-    if (!slug) return null;
+  function guestBySlug(slug) {
     for (var i = 0; i < GUESTS.length; i++) if (GUESTS[i].slug === slug) return GUESTS[i];
     return null;
   }
+  function resolveGuest(raw) {
+    var slug = ALIASES[String(raw || '').toLowerCase().trim()];
+    return slug ? guestBySlug(slug) : null;
+  }
+  function seatWord(g) { return g.pair ? 'места ' : 'место '; }
   function buildMsg() {
-    return CONFIG.rsvpMessage + ((guest.slug || guest.custom) ? ' — ' + guest.name : '');
+    var base = guest.pair ? CONFIG.rsvpMessagePair : CONFIG.rsvpMessage;
+    return base + ((guest.slug || guest.custom) ? ' — ' + guest.name : '');
   }
   function applyGuest(silent) {
-    $$('.chip').forEach(function (ch) {
-      ch.setAttribute('aria-pressed', ch.getAttribute('data-guest') === guest.slug ? 'true' : 'false');
+    $$('.g-item').forEach(function (it) {
+      it.setAttribute('aria-pressed', it.getAttribute('data-slug') === guest.slug ? 'true' : 'false');
     });
     var nameEl = $('#guestNameText');
     nameEl.textContent = guest.name;
     if (!reduceMotion) { nameEl.classList.remove('swap'); void nameEl.offsetWidth; nameEl.classList.add('swap'); }
+    $('#pickerLabel').textContent = guest.slug ? guest.name + ' • ' + seatWord(guest) + guest.seat
+      : (guest.custom ? guest.name : 'Выбрать имя из списка');
     $('#stubNum').textContent = '№ ' + guest.ticket;
-    $('#stubText').textContent = 'Admit One • ' + ((guest.slug || guest.custom) ? guest.name : 'Cannes 2027');
-    $('#seatLine').textContent = '2 027 010 516 00 • РЯД 1 • МЕСТО ' + guest.seat;
+    $('#stubText').textContent = (guest.pair ? 'Admit Two • ' : 'Admit One • ') + ((guest.slug || guest.custom) ? guest.name : 'Cannes 2027');
+    $('#seatLine').textContent = '2 027 010 516 00 • РЯД 1 • ' + (guest.pair ? 'МЕСТА ' : 'МЕСТО ') + guest.seat;
     $('#rsvpQuote').textContent = '«' + buildMsg() + '»';
     document.title = (guest.slug || guest.custom) ? ('М-55 • Приглашение для ' + guest.name) : DEFAULT_TITLE;
     try { localStorage.setItem('m55_guest', (guest.slug || guest.custom) ? guest.name : ''); } catch (err) {}
     if (!silent) { toast('Приглашение для ' + guest.name + ' готово ✨'); confettiBurst(50); }
   }
   function selectGuest(g, silent) {
-    guest = { name: g.name, slug: g.slug, seat: g.seat, ticket: g.ticket, custom: false };
+    guest = { name: g.name, slug: g.slug, seat: g.seat, ticket: g.ticket, custom: false, pair: !!g.pair };
     applyGuest(silent);
   }
   function selectCustom(name, silent) {
-    guest = { name: name, slug: null, seat: '55', ticket: '0055', custom: true };
+    guest = { name: name, slug: null, seat: '55', ticket: '0055', custom: true, pair: false };
     applyGuest(silent);
+  }
+  function buildGuestList() {
+    var list = $('#guestList');
+    GUESTS.forEach(function (g) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'g-item';
+      btn.setAttribute('data-slug', g.slug);
+      btn.setAttribute('aria-pressed', 'false');
+      var nm = document.createElement('span');
+      nm.textContent = g.name;
+      var st = document.createElement('small');
+      st.textContent = seatWord(g) + g.seat;
+      btn.appendChild(nm);
+      btn.appendChild(st);
+      list.appendChild(btn);
+    });
+  }
+  function filterGuests(q) {
+    q = String(q || '').toLowerCase().trim();
+    var visible = 0;
+    $$('.g-item').forEach(function (it) {
+      var g = guestBySlug(it.getAttribute('data-slug'));
+      var hit = !q || (g && (g.name.toLowerCase().indexOf(q) > -1 || g.slug.indexOf(q) > -1));
+      it.hidden = !hit;
+      if (hit) visible++;
+    });
+    $('#guestEmpty').hidden = visible > 0;
   }
   function initGuest() {
     var params = new URLSearchParams(location.search);
@@ -1287,20 +1358,33 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opa
     var raw = fromUrl || stored;
     var known = resolveGuest(raw);
     if (known) selectGuest(known, true);
-    else if (raw) selectCustom(raw, true);
+    else if (raw) {
+      var legacy = LEGACY[String(raw).toLowerCase().trim()];
+      selectCustom(legacy || raw, true);
+    }
     else applyGuest(true);
   }
-  $$('.chip').forEach(function (ch) {
-    ch.addEventListener('click', function () {
-      var slug = ch.getAttribute('data-guest');
-      for (var i = 0; i < GUESTS.length; i++) {
-        if (GUESTS[i].slug === slug) {
-          if (guest.slug === slug) { toast(guest.name + ', ваше место уже в билете ✨'); return; }
-          selectGuest(GUESTS[i], false);
-          return;
-        }
-      }
-    });
+  $('#btnGuestList').addEventListener('click', function () {
+    $('#guestSearch').value = '';
+    filterGuests('');
+    openModal('guestModal');
+    var sel = $('.g-item[aria-pressed="true"]');
+    if (sel) {
+      setTimeout(function () {
+        var list = $('#guestList');
+        list.scrollTop = Math.max(0, sel.offsetTop - list.offsetTop - 10);
+      }, 120);
+    }
+  });
+  $('#guestSearch').addEventListener('input', function () { filterGuests(this.value); });
+  $('#guestList').addEventListener('click', function (ev) {
+    var it = ev.target.closest('.g-item');
+    if (!it) return;
+    var g = guestBySlug(it.getAttribute('data-slug'));
+    if (!g) return;
+    closeModal();
+    if (guest.slug === g.slug) { toast(g.name + ', ваше место уже в билете ✨'); return; }
+    selectGuest(g, false);
   });
   $('#btnGuest').addEventListener('click', function () {
     $('#nameInput').value = (guest.slug || guest.custom) ? guest.name : '';
@@ -1311,7 +1395,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opa
     var val = cleanName($('#nameInput').value);
     closeModal();
     if (!val) {
-      guest = { name: DEFAULT_GUEST, slug: null, seat: '55', ticket: '0055', custom: false };
+      guest = { name: DEFAULT_GUEST, slug: null, seat: '55', ticket: '0055', custom: false, pair: false };
       applyGuest(true);
       toast('Имя сброшено');
       return;
@@ -1321,7 +1405,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opa
     else selectCustom(val, false);
   });
 
-  /* ═══════════ RSVP: WhatsApp и MAX на +7 923 318-36-56 ═══════════ */
+  /* ═══════════ RSVP: WhatsApp и MAX на +7 913 566-59-87 ═══════════ */
   function celebrate(msg) { toast(msg); flash(); confettiBurst(140); }
   $('#btnRsvp').addEventListener('click', function () { openModal('rsvpModal'); });
   $('#rsvpWa').addEventListener('click', function () {
@@ -1350,7 +1434,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opa
   });
   $('#copyPhone').addEventListener('click', function () {
     copyText('+' + CONFIG.phone).then(function (ok) {
-      toast(ok ? 'Номер Марины скопирован' : 'Номер: +7 923 318-36-56');
+      toast(ok ? 'Номер Марины скопирован' : 'Номер: +7 913 566-59-87');
     });
   });
 
@@ -1630,6 +1714,7 @@ body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opa
   buildStairs();
   initStars();
   initReveal();
+  buildGuestList();
   initGuest();
   initLocalTime();
   initPoster();
